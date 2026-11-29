@@ -143,9 +143,8 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
       {r.status === "DRAFT" && <p className="rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-900">{t("draftNote")}</p>}
       {r.status === "HIDDEN" && r.statusReason && <p className="rounded-2xl bg-red-50 px-5 py-3 text-sm text-red-900">{t("hiddenNote", { reason: r.statusReason })}</p>}
 
-      {/* Tabs: big, with an icon and a number. */}
+      {/* Tabs: big, with an icon and a number (room above and below inside the scrolling row so none is cut off). */}
       {tabs.length > 1 && (
-        {/* Room above and below inside the scrolling row, so the tabs' outline and the chosen tab's shadow aren't cut. */}
         <nav aria-label={t("dash.sections")} className="-mx-1 -my-3 flex gap-2 overflow-x-auto px-1 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map(({ key, icon: Icon, label, badge }) => {
             const on = key === tab;
