@@ -1,6 +1,7 @@
 "use client";
 
-import { Bell, ChefHat, ClipboardList, ConciergeBell, Shirt, House, LayoutDashboard, Menu, Settings, UtensilsCrossed, Wallet, X, type LucideIcon, CalendarDays } from "lucide-react";
+import { Bell, ChefHat, ClipboardList, ConciergeBell, Shirt, House, LayoutDashboard, Menu, Settings, SlidersHorizontal, UtensilsCrossed, Wallet, X, type LucideIcon, CalendarDays, FileBarChart } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/Avatar";
@@ -8,7 +9,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-type Key = "overview" | "desk" | "bookings" | "places" | "orders" | "laundry" | "payout" | "restaurants" | "account" | "notifications";
+type Key = "overview" | "desk" | "bookings" | "places" | "orders" | "laundry" | "payout" | "restaurants" | "report" | "settings" | "account" | "notifications";
 
 const NAV: { key: Key; href: string; icon: LucideIcon }[] = [
   { key: "overview", href: "/host", icon: LayoutDashboard },
@@ -19,6 +20,9 @@ const NAV: { key: Key; href: string; icon: LucideIcon }[] = [
   { key: "laundry", href: "/host/laundry", icon: Shirt },
   { key: "payout", href: "/host/payout", icon: Wallet },
   { key: "restaurants", href: "/host/restaurants", icon: ChefHat },
+  // Restaurant owners and managers: the restaurant's report and settings (their links come from the layout).
+  { key: "report", href: "/host/restaurants", icon: FileBarChart },
+  { key: "settings", href: "/host/restaurants", icon: SlidersHorizontal },
 ];
 
 /** Reached from the top bar, so the top bar can name them. */
@@ -27,9 +31,15 @@ const EXTRA: { key: Key; href: string; icon: LucideIcon }[] = [
   { key: "notifications", href: "/host/notifications", icon: Bell },
 ];
 
-/** Place pages (/host/listings/…) belong to Places. */
-const isOn = (pathname: string, key: Key, href: string) =>
-  key === "overview" ? pathname === "/host" : key === "places" ? pathname.startsWith("/host/places") || pathname.startsWith("/host/listings") : pathname === href || pathname.startsWith(`${href}/`);
+/** Place pages (/host/listings/…) belong to Places; a restaurant's money and details tabs to Report and Settings. */
+const REPORT_TABS = { report: "money", settings: "details" } as const;
+const isOn = (pathname: string, key: Key, href: string, tab: string | null) => {
+  if (key === "overview") return pathname === "/host";
+  if (key === "places") return pathname.startsWith("/host/places") || pathname.startsWith("/host/listings");
+  if (key === "report" || key === "settings") return pathname.startsWith("/host/restaurants/") && tab === REPORT_TABS[key];
+  if (key === "restaurants" && pathname.startsWith("/host/restaurants/") && (tab === "money" || tab === "details")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
 
 /**
  * The house owner's dashboard frame, built like the staff one: a sidebar beside the page on computers, a top bar with
@@ -39,6 +49,7 @@ export function HostShell({
   user,
   areas,
   home,
+  links = {},
   counts,
   unread,
   languageSwitcher,
@@ -49,6 +60,8 @@ export function HostShell({
   areas: Key[];
   /** Where their dashboard opens. */
   home: string;
+  /** Pages whose address depends on the person (Report and Settings: their restaurant's tabs). */
+  links?: Partial<Record<Key, string>>;
   counts: Partial<Record<Key, number>>;
   unread: number;
   /** The language switcher (rendered on the server side of the layout). */
@@ -58,8 +71,9 @@ export function HostShell({
   const t = useTranslations("Host.shell");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const nav = NAV.filter((i) => areas.includes(i.key));
-  const current = [...nav, ...EXTRA].find((i) => isOn(pathname, i.key, i.href)) ?? nav[0]!;
+  const tab = useSearchParams().get("tab");
+  const nav = NAV.filter((i) => areas.includes(i.key)).map((i) => ({ ...i, href: links[i.key] ?? i.href }));
+  const current = [...nav, ...EXTRA].find((i) => isOn(pathname, i.key, i.href, tab)) ?? nav[0]!;
 
   const sidebar = (
     <div className="flex h-full flex-col" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
@@ -70,7 +84,7 @@ export function HostShell({
       <nav aria-label={t("label")} className="flex-1 overflow-y-auto px-3 pt-3 pb-4">
         <ul className="mt-1 flex flex-col gap-0.5">
           {nav.map(({ key, href, icon: Icon }) => {
-            const on = isOn(pathname, key, href);
+            const on = isOn(pathname, key, href, tab);
             const count = counts[key] ?? 0;
             return (
               <li key={key}>
@@ -112,7 +126,9 @@ export function HostShell({
   );
 
   // Phones: the four pages used most (payouts and the rest are in Menu).
-  const bottom = (nav.length > 4 ? nav.filter((i) => i.key !== "restaurants" && i.key !== "payout") : nav).slice(0, 4);
+  // Report and Settings stay in Menu (the restaurant's own page has them as tabs too).
+  const main = nav.filter((i) => i.key !== "report" && i.key !== "settings");
+  const bottom = (main.length > 4 ? main.filter((i) => i.key !== "restaurants" && i.key !== "payout") : main).slice(0, 4);
 
   return (
     <div className="min-h-dvh bg-canvas" data-lenis-prevent>
@@ -161,7 +177,7 @@ export function HostShell({
       <nav aria-label={t("label")} className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(6px+env(safe-area-inset-bottom))] lg:hidden">
         <ul className="mx-auto flex w-full max-w-md items-center rounded-full bg-surface/95 p-1.5 shadow-[0_14px_36px_-12px_rgba(0,40,100,0.45)] ring-1 ring-line backdrop-blur-xl">
           {bottom.map(({ key, href, icon: Icon }) => {
-            const on = isOn(pathname, key, href);
+            const on = isOn(pathname, key, href, tab);
             const count = counts[key] ?? 0;
             return (
               <li key={key} className="min-w-0 flex-1">

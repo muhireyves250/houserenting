@@ -879,7 +879,9 @@
         "notifications": "Notifications",
         "laundry": "Laundry",
         "desk": "Front desk",
-        "bookings": "Bookings"
+        "bookings": "Bookings",
+        "report": "Report",
+        "settings": "Settings"
       },
       "short": {
         "overview": "Overview",
@@ -889,7 +891,9 @@
         "restaurants": "Kitchens",
         "menu": "Menu",
         "laundry": "Laundry",
-        "bookings": "Bookings"
+        "bookings": "Bookings",
+        "report": "Report",
+        "settings": "Settings"
       },
       "backToSite": "Back to VIIPA",
       "openMenu": "Open menu",
@@ -3234,7 +3238,11 @@
       "toPay": "Waiting for payment",
       "toPayHint": "You confirmed these; the guest pays now and VIIPA confirms the payment. Start cooking once it shows paid.",
       "cooking": "Cooking",
-      "onDeliveryHint": "Sent to the guest; it's done once the guest (and the desk) confirm they got it."
+      "onDeliveryHint": "Sent to the guest; it's done once the guest (and the desk) confirm they got it.",
+      "settings": "Settings",
+      "ordersOpen": "Taking orders",
+      "ordersOpenHint": "Close for orders when the kitchen can't cook (guests then see it closed); open again when it can.",
+      "ownerEdits": "Only the restaurant's owner changes these details."
     },
     "deliveryTeam": {
       "none": "Nobody here yet",

@@ -879,7 +879,9 @@
         "notifications": "Notifications",
         "laundry": "Blanchisserie",
         "desk": "Réception",
-        "bookings": "Réservations"
+        "bookings": "Réservations",
+        "report": "Rapport",
+        "settings": "Paramètres"
       },
       "short": {
         "overview": "Aperçu",
@@ -889,7 +891,9 @@
         "restaurants": "Cuisines",
         "menu": "Menu",
         "laundry": "Blanchisserie",
-        "bookings": "Résas"
+        "bookings": "Résas",
+        "report": "Rapport",
+        "settings": "Réglages"
       },
       "backToSite": "Retour à VIIPA",
       "openMenu": "Ouvrir le menu",
@@ -3234,7 +3238,11 @@
       "toPay": "En attente de paiement",
       "toPayHint": "Vous les avez confirmées ; le client paie et VIIPA confirme le paiement. Commencez à cuisiner dès qu'elles sont payées.",
       "cooking": "En cuisine",
-      "onDeliveryHint": "Envoyées au client ; c'est terminé quand le client (et la réception) confirment l'avoir reçue."
+      "onDeliveryHint": "Envoyées au client ; c'est terminé quand le client (et la réception) confirment l'avoir reçue.",
+      "settings": "Paramètres",
+      "ordersOpen": "Prise de commandes",
+      "ordersOpenHint": "Fermez les commandes quand la cuisine ne peut pas cuisiner (les clients la voient fermée) ; rouvrez dès que possible.",
+      "ownerEdits": "Seul le propriétaire du restaurant modifie ces informations."
     },
     "deliveryTeam": {
       "none": "Personne pour l'instant",

@@ -30,6 +30,7 @@ export default async function HostLayout({ children, modal }: { children: ReactN
       // Each role sees only its own pages; someone with no role yet still sees the owner's start (to add a place).
       areas={work.areas.length > 0 ? work.areas : ["overview", "places"]}
       home={work.home}
+      links={work.links}
       unread={unread}
       counts={{ orders: orders.filter((o) => o.status === "OUT_FOR_DELIVERY").length, laundry }}
       languageSwitcher={

@@ -879,7 +879,9 @@
         "notifications": "Imenyesha",
         "laundry": "Kumesa",
         "desk": "Kwakira abashyitsi",
-        "bookings": "Ibyafashwe"
+        "bookings": "Ibyafashwe",
+        "report": "Raporo",
+        "settings": "Igenamiterere"
       },
       "short": {
         "overview": "Incamake",
@@ -889,7 +891,9 @@
         "restaurants": "Igikoni",
         "menu": "Menu",
         "laundry": "Kumesa",
-        "bookings": "Ibyafashwe"
+        "bookings": "Ibyafashwe",
+        "report": "Raporo",
+        "settings": "Igenamiterere"
       },
       "backToSite": "Subira kuri VIIPA",
       "openMenu": "Fungura menu",
@@ -3234,7 +3238,11 @@
       "toPay": "Bitegereje kwishyurwa",
       "toPayHint": "Wabyemeje; umushyitsi arishyura, VIIPA ikemeza ubwishyu. Tangira guteka bimaze kwishyurwa.",
       "cooking": "Birategurwa",
-      "onDeliveryHint": "Byoherejwe ku mushyitsi; birarangira umushyitsi (n'abakira abashyitsi) bemeje ko byabagezeho."
+      "onDeliveryHint": "Byoherejwe ku mushyitsi; birarangira umushyitsi (n'abakira abashyitsi) bemeje ko byabagezeho.",
+      "settings": "Igenamiterere",
+      "ordersOpen": "Kwakira komande",
+      "ordersOpenHint": "Funga komande igihe igikoni kidashobora guteka (abashyitsi babona gifunze); ongera ufungure bishobotse.",
+      "ownerEdits": "Nyir'iresitora wenyine ni we uhindura aya makuru."
     },
     "deliveryTeam": {
       "none": "Nta muntu urajyaho",

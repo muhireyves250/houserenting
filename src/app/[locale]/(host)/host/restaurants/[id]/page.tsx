@@ -96,7 +96,8 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
     ...(canRestaurant(role, "delivery") ? [{ key: "delivery" as const, icon: canRestaurant(role, "team") ? Users : Bike, label: canRestaurant(role, "team") ? t("dash.team") : t("dash.delivery"), badge: canRestaurant(role, "team") ? r.team.length : couriers.length }] : []),
     // The owner: the places it cooks for, and applying for more.
     ...(cooking ? [{ key: "places" as const, icon: Home, label: t("dash.places"), badge: cooking.serving.length }] : []),
-    ...(canRestaurant(role, "edit") ? [{ key: "details" as const, icon: Store, label: t("dash.details") }] : []),
+    // Settings: open or closed for orders, and the details (the owner changes them; a manager sees them).
+    ...(canRestaurant(role, "edit") || canRestaurant(role, "pause") ? [{ key: "details" as const, icon: Store, label: t("dash.settings") }] : []),
   ];
   const rwf = (n: number) => formatRWF(n, locale);
   const dayLabel = (day: string) => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
@@ -370,7 +371,37 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
         </Card>
       )}
 
-      {tab === "details" && (
+      {tab === "details" && canRestaurant(role, "pause") && (
+        <Card title={t("dash.ordersOpen")}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="max-w-md text-[13px] text-muted">{t("dash.ordersOpenHint")}</p>
+            <PauseToggle restaurantId={r.id} paused={r.paused} />
+          </div>
+        </Card>
+      )}
+      {tab === "details" && !canRestaurant(role, "edit") && (
+        <Card title={t("dash.details")}>
+          <dl className="grid gap-3 text-[14px] sm:grid-cols-2">
+            {(
+              [
+                [t("name"), r.name],
+                [t("phone"), r.phone],
+                [t("address"), [r.addressLine, r.district, r.city].filter(Boolean).join(", ")],
+                [t("hours"), r.openingHours],
+                [t("prepMinutes"), String(r.prepMinutes)],
+                [t("minOrder"), rwf(r.minOrder)],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label} className="rounded-xl bg-canvas px-3 py-2">
+                <dt className="text-[12px] font-semibold text-muted">{label}</dt>
+                <dd className="text-ink">{value || "—"}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[12px] text-muted">{t("dash.ownerEdits")}</p>
+        </Card>
+      )}
+      {tab === "details" && canRestaurant(role, "edit") && (
         <RestaurantForm
           restaurantId={r.id}
           after={`/host/restaurants/${r.id}`}

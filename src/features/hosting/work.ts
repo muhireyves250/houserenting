@@ -3,7 +3,7 @@ import { cache } from "react";
 import { db } from "@/lib/db";
 
 /** The parts of the work dashboard someone may open (each role sees only its own pages). */
-export type WorkArea = "overview" | "desk" | "bookings" | "places" | "orders" | "laundry" | "payout" | "restaurants";
+export type WorkArea = "overview" | "desk" | "bookings" | "places" | "orders" | "laundry" | "payout" | "restaurants" | "report" | "settings";
 
 export type WorkRoles = {
   /** Owns places (or was made a place owner by VIIPA). */
@@ -17,6 +17,8 @@ export type WorkRoles = {
   areas: WorkArea[];
   /** Where their dashboard opens. */
   home: string;
+  /** Where Report and Settings go (that restaurant's own tabs when they run one; else their restaurants). */
+  links: Partial<Record<WorkArea, string>>;
 };
 
 /** Someone's roles at places and restaurants, and the dashboard pages that go with them. */
@@ -49,10 +51,17 @@ export const workRoles = cache(async (userId: string): Promise<WorkRoles> => {
   // Restaurant owners and managers (the role VIIPA gives): their restaurants, or setting the first one up.
   const restaurateur = Boolean(user?.isRestaurateur);
   if (restaurants.length > 0 || restaurateur) areas.push("restaurants");
+  // Restaurant owners and managers: their restaurant's report (money, daily report) and settings, one tap away.
+  const running = restaurants.filter((r) => r.role === "OWNER" || r.role === "MANAGER");
+  if (running.length > 0) areas.push("report", "settings");
+  const runningOne = new Set(running.map((r) => r.id)).size === 1 ? running[0]!.id : null;
+  const links: Partial<Record<WorkArea, string>> = running.length
+    ? { report: runningOne ? `/host/restaurants/${runningOne}?tab=money` : "/host/restaurants", settings: runningOne ? `/host/restaurants/${runningOne}?tab=details` : "/host/restaurants" }
+    : {};
   // Working at one restaurant (not its owner): straight to its own page, no list of one.
   const onlyRestaurant = restaurants.length === 1 && !restaurateur ? `/host/restaurants/${restaurants[0]!.id}` : null;
   const home = areas.includes("overview") ? "/host" : desk ? "/host/desk" : onlyRestaurant ? onlyRestaurant : restaurants.length > 0 ? "/host/restaurants" : restaurateur ? "/host/restaurants/new" : "/host";
-  return { owner, places: placeJobs, restaurants, restaurateur, areas, home };
+  return { owner, places: placeJobs, restaurants, restaurateur, areas, home, links };
 });
 
 /** Has any role with a work dashboard. */
