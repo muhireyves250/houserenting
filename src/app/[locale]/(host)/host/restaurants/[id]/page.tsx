@@ -18,6 +18,7 @@ import { canAddRestaurant, canRestaurant, confirmationsOf, restaurantsRunBy, res
 import { Card } from "@/features/hosting/components/fields";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
+import { workRoles } from "@/features/hosting/work";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> };
 type Tab = "orders" | "money" | "menu" | "reviews" | "delivery" | "places" | "details";
@@ -102,6 +103,10 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
   const rwf = (n: number) => formatRWF(n, locale);
   const dayLabel = (day: string) => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
   const tab: Tab = tabs.some((x) => x.key === asked) ? (asked as Tab) : "orders";
+  // Money and Settings are Report and Settings in the sidebar when it points at this restaurant: not repeated here.
+  const links = (await workRoles(user.id)).links;
+  const inSidebar = (key: Tab) => (key === "money" && links.report === `/host/restaurants/${r.id}?tab=money`) || (key === "details" && links.settings === `/host/restaurants/${r.id}?tab=details`);
+  const rowTabs = tabs.filter((x) => !inSidebar(x.key));
   const section = (title: string, hint: string, list: BoardOrder[], tone: string) =>
     list.length > 0 && (
       <section className="flex flex-col gap-3">
@@ -152,9 +157,10 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
       {r.status === "HIDDEN" && r.statusReason && <p className="rounded-2xl bg-red-50 px-5 py-3 text-sm text-red-900">{t("hiddenNote", { reason: r.statusReason })}</p>}
 
       {/* Tabs: big, with an icon and a number (room above and below inside the scrolling row so none is cut off). */}
-      {tabs.length > 1 && (
+      {/* On Report or Settings (opened from the sidebar) the page is just that, without the tab row. */}
+      {rowTabs.length > 1 && !inSidebar(tab) && (
         <nav aria-label={t("dash.sections")} className="-mx-1 -my-3 flex gap-2 overflow-x-auto px-1 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {tabs.map(({ key, icon: Icon, label, badge }) => {
+          {rowTabs.map(({ key, icon: Icon, label, badge }) => {
             const on = key === tab;
             return (
               <Link
