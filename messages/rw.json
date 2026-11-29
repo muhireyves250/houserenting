@@ -3331,7 +3331,16 @@
       "body": "Fata icumbi hano kugira ngo utumize ibi biryo bikakugeraho mu cyumba.",
       "back": "Subira ku nzu"
     },
-    "againMissing": "{count, plural, other {Ibiryo # byo kuri iyo komande}} ntibikiri kuri menu."
+    "againMissing": "{count, plural, other {Ibiryo # byo kuri iyo komande}} ntibikiri kuri menu.",
+    "progress": {
+      "confirm": "Kwemeza",
+      "pay": "Kwishyura",
+      "preparing": "Birategurwa",
+      "onTheWay": "Biri mu nzira",
+      "readyToCollect": "Biteguye gufatwa",
+      "delivered": "Byakugezeho",
+      "collected": "Byafashwe"
+    }
   },
   "Promoters": {
     "title": "Kwamamaza no kwinjiza",

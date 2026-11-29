@@ -3331,7 +3331,16 @@
       "body": "Réservez un séjour ici pour commander ces plats dans votre chambre.",
       "back": "Retour au logement"
     },
-    "againMissing": "{count, plural, one {# plat de cette commande n'est} other {# plats de cette commande ne sont}} plus au menu."
+    "againMissing": "{count, plural, one {# plat de cette commande n'est} other {# plats de cette commande ne sont}} plus au menu.",
+    "progress": {
+      "confirm": "Confirmation",
+      "pay": "Payer",
+      "preparing": "En préparation",
+      "onTheWay": "En route",
+      "readyToCollect": "Prêt à retirer",
+      "delivered": "Livré",
+      "collected": "Retiré"
+    }
   },
   "Promoters": {
     "title": "Promouvoir et gagner",
