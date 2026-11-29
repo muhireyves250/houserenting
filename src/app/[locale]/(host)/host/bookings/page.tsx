@@ -9,6 +9,8 @@ import { todayISO } from "@/features/search/date-range";
 import { UndoEarlyButton } from "@/features/stay/components/UndoEarlyButton";
 import { db } from "@/lib/db";
 import { FilterTabs } from "@/features/admin/components/ui";
+import { PlaceSelect } from "@/features/hosting/components/PlaceSelect";
+import { MAX_TABS } from "@/features/hosting/place-filter";
 import { LENGTH_FILTERS, matchesLength, matchesSearch, matchesStay, pick, STAY_FILTERS, type LengthFilter, type StayFilter } from "@/features/hosting/booking-filters";
 
 type Props = { searchParams: Promise<{ place?: string; stay?: string; length?: string; q?: string }> };
@@ -26,8 +28,9 @@ export default async function HostBookingsPage({ searchParams }: Props) {
   const managed = work.places.filter((p) => p.role === "MANAGER").map((p) => p.listingId);
   const owned = await db.listing.findMany({ where: { hostId: user.id }, select: { id: true } });
   const listingIds = [...new Set([...owned.map((l) => l.id), ...managed])];
-  const [t, tDesk, tBookings, tRooms, locale, rows] = await Promise.all([
+  const [t, tHost, tDesk, tBookings, tRooms, locale, rows] = await Promise.all([
     getTranslations("Host.bookings"),
+    getTranslations("Host"),
     getTranslations("Host.desk"),
     getTranslations("Bookings"),
     getTranslations("Rooms"),
@@ -86,7 +89,9 @@ export default async function HostBookingsPage({ searchParams }: Props) {
           {stay !== "all" && <input type="hidden" name="stay" value={stay} />}
           {length !== "all" && <input type="hidden" name="length" value={length} />}
         </form>
-        {places.length > 1 && (
+        {places.length > MAX_TABS ? (
+          <PlaceSelect label={tHost("choosePlace")} allLabel={t("filters.allPlaces")} places={places} chosen={place} counts={{ all: count("place", () => true), ...Object.fromEntries(places.map((p) => [p.id, count("place", (b) => b.listing.id === p.id)])) }} />
+        ) : places.length > 1 && (
           <FilterTabs
             items={[
               { label: t("filters.allPlaces"), href: link({ place: undefined }), on: !place, count: count("place", () => true) },

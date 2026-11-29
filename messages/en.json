@@ -994,7 +994,8 @@
           "long": "A month or more"
         }
       }
-    }
+    },
+    "choosePlace": "Choose a house"
   },
   "Admin": {
     "title": "Admin",

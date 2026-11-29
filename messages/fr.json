@@ -994,7 +994,8 @@
           "long": "Un mois ou plus"
         }
       }
-    }
+    },
+    "choosePlace": "Choisir un logement"
   },
   "Admin": {
     "title": "Administration",
