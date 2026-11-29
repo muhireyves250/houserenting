@@ -173,13 +173,6 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
 
       {tab === "orders" && (
         <div className="flex flex-col gap-8">
-          {open.length === 0 && (
-            <div className="flex flex-col items-center gap-2 rounded-3xl bg-surface py-14 text-center ring-1 ring-line">
-              <ClipboardList className="size-9 text-line-strong" aria-hidden="true" />
-              <p className="text-[16px] font-semibold text-ink">{t("dash.noOrders")}</p>
-              <p className="max-w-sm text-[13px] text-muted">{t("dash.noOrdersHint")}</p>
-            </div>
-          )}
           {kitchen ? (
             <>
               {/* Where every order stands, at a glance (tap to jump to it). */}
@@ -198,13 +191,29 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
                   </a>
                 ))}
               </nav>
+              {open.length === 0 && (
+                <div className="flex flex-col items-center gap-2 rounded-3xl bg-surface py-14 text-center ring-1 ring-line">
+                  <ClipboardList className="size-9 text-line-strong" aria-hidden="true" />
+                  <p className="text-[16px] font-semibold text-ink">{t("dash.noOrders")}</p>
+                  <p className="max-w-sm text-[13px] text-muted">{t("dash.noOrdersHint")}</p>
+                </div>
+              )}
               <div id="new" className="scroll-mt-24">{section(t("dash.new"), t("dash.newHint"), fresh, "bg-amber-500")}</div>
               <div id="to-pay" className="scroll-mt-24">{section(t("dash.toPay"), t("dash.toPayHint"), toPay, "bg-amber-400")}</div>
               <div id="cooking" className="scroll-mt-24">{section(t("dash.cooking"), t("dash.workingHint"), inKitchen, "bg-primary")}</div>
               <div id="on-delivery" className="scroll-mt-24">{section(t("status.OUT_FOR_DELIVERY"), t("dash.onDeliveryHint"), onDelivery, "bg-emerald-500")}</div>
             </>
           ) : (
-            section(t("dash.myWorking"), t("dash.myWorkingHint"), working, "bg-primary")
+            <>
+              {open.length === 0 && (
+                <div className="flex flex-col items-center gap-2 rounded-3xl bg-surface py-14 text-center ring-1 ring-line">
+                  <ClipboardList className="size-9 text-line-strong" aria-hidden="true" />
+                  <p className="text-[16px] font-semibold text-ink">{t("dash.noOrders")}</p>
+                  <p className="max-w-sm text-[13px] text-muted">{t("dash.noOrdersHint")}</p>
+                </div>
+              )}
+              {section(t("dash.myWorking"), t("dash.myWorkingHint"), working, "bg-primary")}
+            </>
           )}
           {kitchen && finished.length > 0 && (
             <details className="group rounded-3xl bg-surface p-5 ring-1 ring-line">
