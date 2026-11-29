@@ -3230,7 +3230,11 @@
       "noReviews": "Nta bitekerezo biraza. Abakiriya batanga amanota nyuma yo kubona ibiryo.",
       "reviewCount": "{count, plural, one {# igitekerezo} other {# ibitekerezo}}",
       "team": "Abakozi",
-      "places": "Inzu"
+      "places": "Inzu",
+      "toPay": "Bitegereje kwishyurwa",
+      "toPayHint": "Wabyemeje; umushyitsi arishyura, VIIPA ikemeza ubwishyu. Tangira guteka bimaze kwishyurwa.",
+      "cooking": "Birategurwa",
+      "onDeliveryHint": "Byoherejwe ku mushyitsi; birarangira umushyitsi (n'abakira abashyitsi) bemeje ko byabagezeho."
     },
     "deliveryTeam": {
       "none": "Nta muntu urajyaho",

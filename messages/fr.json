@@ -3230,7 +3230,11 @@
       "noReviews": "Pas encore d'avis. Les clients notent leur repas après l'avoir reçu.",
       "reviewCount": "{count, plural, one {# avis} other {# avis}}",
       "team": "Équipe",
-      "places": "Logements"
+      "places": "Logements",
+      "toPay": "En attente de paiement",
+      "toPayHint": "Vous les avez confirmées ; le client paie et VIIPA confirme le paiement. Commencez à cuisiner dès qu'elles sont payées.",
+      "cooking": "En cuisine",
+      "onDeliveryHint": "Envoyées au client ; c'est terminé quand le client (et la réception) confirment l'avoir reçue."
     },
     "deliveryTeam": {
       "none": "Personne pour l'instant",

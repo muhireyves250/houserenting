@@ -3230,7 +3230,11 @@
       "noReviews": "No reviews yet. Guests rate their food after it reaches them.",
       "reviewCount": "{count, plural, one {# review} other {# reviews}}",
       "team": "People",
-      "places": "Places"
+      "places": "Places",
+      "toPay": "Waiting for payment",
+      "toPayHint": "You confirmed these; the guest pays now and VIIPA confirms the payment. Start cooking once it shows paid.",
+      "cooking": "Cooking",
+      "onDeliveryHint": "Sent to the guest; it's done once the guest (and the desk) confirm they got it."
     },
     "deliveryTeam": {
       "none": "Nobody here yet",

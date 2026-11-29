@@ -11,7 +11,9 @@ import { CookForPlaces } from "@/features/food/components/CookForPlaces";
 import { formatKigaliDateTime } from "@/features/bookings/format";
 import { cn } from "@/lib/cn";
 import { formatRWF } from "@/lib/format";
-import { ACTIVE_ORDER, acceptDeadline, nextOrderSteps, type OrderActor } from "@/features/food/rules";
+import { ACTIVE_ORDER, ORDER_STATUSES, acceptDeadline, nextOrderSteps, type OrderActor } from "@/features/food/rules";
+import { FoodOrderList } from "@/features/places/components/PlaceServices";
+import { foodHistories } from "@/features/places/services-history";
 import { canAddRestaurant, canRestaurant, confirmationsOf, restaurantsRunBy, restaurantForTeam, restaurantOrders, placesToApply, restaurantMoney, restaurantPlaces, restaurantReviews, restaurantRole, withDesk, withStayLocation } from "@/features/food/service";
 import { Card } from "@/features/hosting/components/fields";
 import { Link } from "@/i18n/navigation";
@@ -77,6 +79,11 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
   const fresh = open.filter((o) => o.status === "PLACED");
   const working = open.filter((o) => o.status !== "PLACED");
   const done = board.filter((o) => !open.includes(o)).slice(0, 20);
+  // The kitchen follows every order like VIIPA does, stage by stage until the guest has it.
+  const toPay = working.filter((o) => o.status === "ACCEPTED" && !o.paid);
+  const inKitchen = working.filter((o) => !toPay.includes(o) && o.status !== "OUT_FOR_DELIVERY");
+  const onDelivery = working.filter((o) => o.status === "OUT_FOR_DELIVERY");
+  const finished = kitchen && done.length ? await foodHistories({ reference: { in: done.map((o) => o.reference) } }, 20) : [];
 
   // The tabs this person has (a delivery person only sees their orders).
   const tabs: { key: Tab; icon: LucideIcon; label: string; badge?: string | number }[] = [
@@ -173,9 +180,54 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
               <p className="max-w-sm text-[13px] text-muted">{t("dash.noOrdersHint")}</p>
             </div>
           )}
-          {section(t("dash.new"), t("dash.newHint"), fresh, "bg-amber-500")}
-          {section(kitchen ? t("dash.working") : t("dash.myWorking"), kitchen ? t("dash.workingHint") : t("dash.myWorkingHint"), working, "bg-primary")}
-          {done.length > 0 && (
+          {kitchen ? (
+            <>
+              {/* Where every order stands, at a glance (tap to jump to it), then each status's count. */}
+              <nav className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {(
+                  [
+                    ["new", t("dash.new"), fresh.length, "text-amber-700"],
+                    ["to-pay", t("dash.toPay"), toPay.length, "text-amber-700"],
+                    ["cooking", t("dash.cooking"), inKitchen.length, "text-primary"],
+                    ["on-delivery", t("status.OUT_FOR_DELIVERY"), onDelivery.length, "text-emerald-700"],
+                  ] as const
+                ).map(([id, label, n, tone]) => (
+                  <a key={id} href={`#${id}`} className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-line transition-colors hover:ring-primary">
+                    <span className={cn("block text-[26px] leading-8 font-bold tabular-nums", n > 0 ? tone : "text-muted")}>{n}</span>
+                    <span className="text-[13px] font-semibold text-ink">{label}</span>
+                  </a>
+                ))}
+              </nav>
+              <div className="-mt-4 flex flex-wrap gap-1.5">
+                {ORDER_STATUSES.map((st) => {
+                  const n = board.filter((o) => o.status === st).length;
+                  return (
+                    <span key={st} className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold", n > 0 ? "bg-primary/10 text-primary" : "bg-canvas text-muted")}>
+                      {t(`status.${st}`)} <span className="tabular-nums">{n}</span>
+                    </span>
+                  );
+                })}
+              </div>
+              <div id="new" className="scroll-mt-24">{section(t("dash.new"), t("dash.newHint"), fresh, "bg-amber-500")}</div>
+              <div id="to-pay" className="scroll-mt-24">{section(t("dash.toPay"), t("dash.toPayHint"), toPay, "bg-amber-400")}</div>
+              <div id="cooking" className="scroll-mt-24">{section(t("dash.cooking"), t("dash.workingHint"), inKitchen, "bg-primary")}</div>
+              <div id="on-delivery" className="scroll-mt-24">{section(t("status.OUT_FOR_DELIVERY"), t("dash.onDeliveryHint"), onDelivery, "bg-emerald-500")}</div>
+            </>
+          ) : (
+            section(t("dash.myWorking"), t("dash.myWorkingHint"), working, "bg-primary")
+          )}
+          {kitchen && finished.length > 0 && (
+            <details className="group rounded-3xl bg-surface p-5 ring-1 ring-line">
+              <summary className="cursor-pointer list-none text-[16px] font-bold text-ink">
+                {t("dash.done")} <span className="font-semibold text-muted">({finished.length})</span>
+              </summary>
+              {/* Each finished order opens to every step: placed, accepted, paid, sent, who confirmed. */}
+              <div className="mt-4">
+                <FoodOrderList orders={finished} />
+              </div>
+            </details>
+          )}
+          {!kitchen && done.length > 0 && (
             <details className="group rounded-3xl bg-surface p-5 ring-1 ring-line">
               <summary className="cursor-pointer list-none text-[16px] font-bold text-ink">
                 {t("dash.done")} <span className="font-semibold text-muted">({done.length})</span>
