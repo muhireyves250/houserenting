@@ -974,7 +974,26 @@
       "early": "Yasohowe mbere y'igihe {when}: {reason}",
       "appeal": "Ubujurire bw'umushyitsi: {text}",
       "undo": "Kuraho gusohorwa mbere y'igihe",
-      "undoQuestion": "Ongera winjize uyu mushyitsi ku gihe gisigaye?"
+      "undoQuestion": "Ongera winjize uyu mushyitsi ku gihe gisigaye?",
+      "filters": {
+        "search": "Shaka umushyitsi, telefone cyangwa nimero",
+        "allPlaces": "Inzu zose",
+        "none": "Nta byafashwe bihuye n'ibi wahisemo.",
+        "stay": {
+          "all": "Byose",
+          "now": "Bari mu nzu",
+          "arriving": "Abagera",
+          "upcoming": "Abazaza",
+          "done": "Byarangiye",
+          "cancelled": "Byahagaritswe",
+          "asks": "Bikeneye kurebwa"
+        },
+        "length": {
+          "all": "Igihe icyo ari cyo cyose",
+          "short": "Igihe gito",
+          "long": "Ukwezi cyangwa birenga"
+        }
+      }
     }
   },
   "Admin": {

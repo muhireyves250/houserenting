@@ -974,7 +974,26 @@
       "early": "Départ anticipé {when} : {reason}",
       "appeal": "Contestation du client : {text}",
       "undo": "Annuler le départ anticipé",
-      "undoQuestion": "Réenregistrer ce client pour le reste de son séjour ?"
+      "undoQuestion": "Réenregistrer ce client pour le reste de son séjour ?",
+      "filters": {
+        "search": "Chercher client, téléphone ou référence",
+        "allPlaces": "Tous les logements",
+        "none": "Aucune réservation ne correspond à ces filtres.",
+        "stay": {
+          "all": "Toutes",
+          "now": "Sur place",
+          "arriving": "Arrivent",
+          "upcoming": "À venir",
+          "done": "Terminées",
+          "cancelled": "Annulées",
+          "asks": "À regarder"
+        },
+        "length": {
+          "all": "Toute durée",
+          "short": "Courts séjours",
+          "long": "Un mois ou plus"
+        }
+      }
     }
   },
   "Admin": {

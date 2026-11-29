@@ -974,7 +974,26 @@
       "early": "Checked out early {when}: {reason}",
       "appeal": "Guest's appeal: {text}",
       "undo": "Undo early check-out",
-      "undoQuestion": "Check this guest in again for the rest of their stay?"
+      "undoQuestion": "Check this guest in again for the rest of their stay?",
+      "filters": {
+        "search": "Search guest, phone or reference",
+        "allPlaces": "All houses",
+        "none": "No bookings match these filters.",
+        "stay": {
+          "all": "All",
+          "now": "Staying now",
+          "arriving": "Arriving",
+          "upcoming": "Coming",
+          "done": "Finished",
+          "cancelled": "Cancelled",
+          "asks": "Needs a look"
+        },
+        "length": {
+          "all": "Any length",
+          "short": "Short stays",
+          "long": "A month or more"
+        }
+      }
     }
   },
   "Admin": {
