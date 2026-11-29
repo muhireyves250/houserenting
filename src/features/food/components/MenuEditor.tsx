@@ -22,6 +22,8 @@ export function MenuEditor({ restaurantId, items }: { restaurantId: string; item
   const [editing, setEditing] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(false);
+  // Phones: the add-a-dish form opens on demand (always open beside the list on computers).
+  const [adding, setAdding] = useState(false);
   const [pending, start] = useTransition();
   const sections = [...new Set(items.map((i) => i.section).filter(Boolean))];
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -47,16 +49,19 @@ export function MenuEditor({ restaurantId, items }: { restaurantId: string; item
       if (result.ok) {
         setEditing(null);
         setForm(EMPTY);
+        setAdding(false);
         router.refresh();
       }
     });
 
   return (
-    <div className="flex flex-col gap-4">
+    // Fits the screen: the dishes scroll in their own box; on computers the form sits beside them.
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+      <div className="flex min-w-0 flex-col gap-3">
       {items.length === 0 ? (
         <p className="text-[14px] text-muted">{t("menuEmpty")}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-line rounded-xl border border-line">
+        <ul className="flex max-h-[min(55dvh,480px)] flex-col divide-y divide-line overflow-y-auto overscroll-contain rounded-xl border border-line">
           {items.map((item) => (
             <li key={item.id} className={cn("flex items-center gap-3 px-3 py-2.5", !item.available && "opacity-60")}>
               <span className="min-w-0 flex-1">
@@ -94,7 +99,13 @@ export function MenuEditor({ restaurantId, items }: { restaurantId: string; item
           ))}
         </ul>
       )}
-      <div className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-2">
+      {!adding && !editing && (
+        <button type="button" onClick={() => setAdding(true)} className="self-start rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white hover:bg-primary-hover lg:hidden">
+          + {t("addDish")}
+        </button>
+      )}
+      </div>
+      <div className={cn("grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-2", !adding && !editing && "max-lg:hidden")}>
         <p className="text-[13px] font-semibold text-ink sm:col-span-2">{editing ? t("editDish") : t("addDish")}</p>
         <label className="flex flex-col gap-1 text-xs font-semibold text-muted">
           {t("dishName")}
@@ -141,12 +152,13 @@ export function MenuEditor({ restaurantId, items }: { restaurantId: string; item
         </label>
         <div className="flex items-center justify-end gap-2 sm:col-span-2">
           {error && <span className="text-[13px] font-medium text-danger">{t("checkForm")}</span>}
-          {editing && (
+          {(editing || adding) && (
             <button
               type="button"
               onClick={() => {
                 setEditing(null);
                 setForm(EMPTY);
+                setAdding(false);
               }}
               className="rounded-full px-4 py-2 text-[13px] font-semibold text-muted"
             >
