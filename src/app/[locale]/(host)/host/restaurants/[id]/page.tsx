@@ -11,7 +11,7 @@ import { CookForPlaces } from "@/features/food/components/CookForPlaces";
 import { formatKigaliDateTime } from "@/features/bookings/format";
 import { cn } from "@/lib/cn";
 import { formatRWF } from "@/lib/format";
-import { ACTIVE_ORDER, ORDER_STATUSES, acceptDeadline, nextOrderSteps, type OrderActor } from "@/features/food/rules";
+import { ACTIVE_ORDER, acceptDeadline, nextOrderSteps, type OrderActor } from "@/features/food/rules";
 import { FoodOrderList } from "@/features/places/components/PlaceServices";
 import { foodHistories } from "@/features/places/services-history";
 import { canAddRestaurant, canRestaurant, confirmationsOf, restaurantsRunBy, restaurantForTeam, restaurantOrders, placesToApply, restaurantMoney, restaurantPlaces, restaurantReviews, restaurantRole, withDesk, withStayLocation } from "@/features/food/service";
@@ -182,7 +182,7 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
           )}
           {kitchen ? (
             <>
-              {/* Where every order stands, at a glance (tap to jump to it), then each status's count. */}
+              {/* Where every order stands, at a glance (tap to jump to it). */}
               <nav className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {(
                   [
@@ -198,16 +198,6 @@ export default async function HostRestaurantPage({ params, searchParams }: Props
                   </a>
                 ))}
               </nav>
-              <div className="-mt-4 flex flex-wrap gap-1.5">
-                {ORDER_STATUSES.map((st) => {
-                  const n = board.filter((o) => o.status === st).length;
-                  return (
-                    <span key={st} className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold", n > 0 ? "bg-primary/10 text-primary" : "bg-canvas text-muted")}>
-                      {t(`status.${st}`)} <span className="tabular-nums">{n}</span>
-                    </span>
-                  );
-                })}
-              </div>
               <div id="new" className="scroll-mt-24">{section(t("dash.new"), t("dash.newHint"), fresh, "bg-amber-500")}</div>
               <div id="to-pay" className="scroll-mt-24">{section(t("dash.toPay"), t("dash.toPayHint"), toPay, "bg-amber-400")}</div>
               <div id="cooking" className="scroll-mt-24">{section(t("dash.cooking"), t("dash.workingHint"), inKitchen, "bg-primary")}</div>
